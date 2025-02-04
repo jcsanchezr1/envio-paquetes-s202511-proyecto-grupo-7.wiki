@@ -4,7 +4,7 @@
 |---------------|------------------|------------------|------------------|------------------|
 | Ian Pablo Beltran Moreno          |ianbeltran427|ip.beltran@uniandes.edu.co|Desarrollador Sr|Java, Cloud Computing, Backend Services, CI/CD|
 | Julio Cesar Sanchez Rodriguez      |jcsanchezr1|jc.sanchezr1@uniandes.edu.co|Ingeniero de Software Sr|Java, Cloud Computing, Backend Services, Docker|
-| Sergio Augusto Celis Esteban      |scelise|s.celise@uniandes.edu.co|||
+| Sergio Augusto Celis Esteban      |scelise|s.celise@uniandes.edu.co| Coordinador de diseño de software | Diseño UX/UI, Frontend |
 | Diego Felipe Jaramillo Alvarez |dfjaramillo|df.jaramilloa1@uniandes.edu.co|||
 
 **Lider del grupo:** Sergio Augusto Celis Esteban
