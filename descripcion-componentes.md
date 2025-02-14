@@ -3,12 +3,13 @@
 ### RF-003 - Crear publicaciones	
 Componente | Nombre del componente
 -- | --
-Código/Id del componente | Debe aparecer en el diagrama
-Tipo | Tipo de componente: base de datos, servicio, almacenamiento, etc
-Responsabilidad | Responsabilidad del componente dentro del sistema/aplicación
-Consideraciones de diseño | Tradeoffs, impacto en el sistema actual, puntos de dolor, etc.
-Integraciones | Con cuáles componentes se comunica, protocolos, verbos, tipo de comunicación
-
+Código/Id del componente | RF003
+Tipo | Tipo de componente: servicio
+Responsabilidad | El RF-003 es un componente orquestador dentro de la aplicación, encargado de gestionar la creación de publicaciones `Posts` asociadas a rutas de vuelo `Route`. Su principal responsabilidad es coordinar la interacción entre los servicios de `User` (Autenticación), `Routes` (Gestión de Rutas) y `Post` (Gestión de Publicaciones) para garantizar que cada publicación se realice de manera segura, válida y sin duplicaciones. El RF-003 actúa como el intermediario principal en la creación de publicaciones, asegurando que cada solicitud pase por los siguientes procesos: Validación del Usuario, Verificación o Creación de la Ruta (Routes Service), Validación de Publicación (Post Service) y Creación de la Publicación (Post Service). Asegurando que cada solicitud pase por los pasos adecuados, garantizando que solo usuarios válidos puedan crear publicaciones, asegurando que solo se creen publicaciones en rutas existentes o válidas, evitando redundancia en los datos y gestionando respuestas y errores de cada servicio.
+Consideraciones de diseño | * **Orquestación Centralizada:** El RF-003 controla la secuencia de validaciones y llamadas a servicios externos. Pero introduce dependencia entre servicios y potenciales cuellos de botella. <br> * **Dependencia de Múltiples Servicios:** RF-003 depende de User, Routes y Post. Esto indica que requiere alta disponibilidad de estos servicios y manejo eficiente de fallos. <br> * **Consistencia en los datos:** Se previenen publicaciones duplicadas y rutas inexistentes. <br> * **Aumento en la latencia:** Cada solicitud pasa por varias validaciones antes de completarse. * **Autorización y Seguridad:** Se debe garantizar que solo el propietario de la publicación pueda ver sus datos.
+Integraciones | **Componentes con los que se Comunica:** <br> * **User**: Validar que el token sea valido y obtiene la información del usuario autenticado. <br> * **Routes**: Verificar que la ruta asociada a la publicación sea válida, Se puede crear la ruta o se puede obtener la ruta. <br> * **Post**: Crear la publicación después de validar la autenticidad del usuario y la existencia de la ruta.  <br><br> **Protocolos Utilizados**: <br> * **User**: HTTP (REST) <br> * **Routes**: HTTP (REST) <br> * **Post**: HTTP (REST) <br><br> **Verbos HTTP Utilizados**: <br> * Componente: User: Endpoint: /users/me Verbo GET <br> * Componente: Route: Endpoint: /routes?flight Verbo GET <br> * Componente: Route: Endpoint: /routes Verbo Post  <br> *  Componente: Route: Endpoint: /routes Verbo Delete  <br> *  Componente: Post: Endpoint: /posts??route={{ROUTE_ID}}&owner=me/ Verbo Get   <br> *  Componente: Post: Endpoint: /posts  Verbo Post  <br> **Tipo de Comunicación**: <br> * Comunicación Sincrónica: Todas las interacciones entre RF-003 y los servicios `User`, `Routes`, `Post` se realizan a través de HTTP REST en un esquema sincrónico.
+ 
+ 
 ### RF-004 - Crear ofertas
 Componente | Nombre del componente
 -- | --
