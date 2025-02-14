@@ -1,5 +1,5 @@
+## Equipo DIJS
 - [Manifiesto](manifiesto)
-# Documentación técnica
 ## Entrega 2
 * [Modelo de componentes](modelo-componentes)
 * [Modelo de despliegue](modelo-despliegue)
