@@ -1,1 +1,1 @@
-![Nube-Diagrama de componentes drawio](https://github.com/user-attachments/assets/2b3289aa-b1c9-462a-b0f2-d2a3b75a526b)
+![Nube-Diagrama de componentes drawio](https://github.com/MISW-4301-Desarrollo-Apps-en-la-Nube/s202511-proyecto-grupo7/blob/main/Imagenes/Entrega2/Diagrama%20de%20componentes.png)
