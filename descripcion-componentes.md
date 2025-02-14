@@ -21,11 +21,11 @@ Integraciones | Con cuáles componentes se comunica, protocolos, verbos, tipo de
 ### RF-005 - Consulta de publicaciones	
 Componente | Nombre del componente
 -- | --
-Código/Id del componente | Debe aparecer en el diagrama
-Tipo | Tipo de componente: base de datos, servicio, almacenamiento, etc
-Responsabilidad | Responsabilidad del componente dentro del sistema/aplicación
-Consideraciones de diseño | Tradeoffs, impacto en el sistema actual, puntos de dolor, etc.
-Integraciones | Con cuáles componentes se comunica, protocolos, verbos, tipo de comunicación
+Código/Id del componente | RF005
+Tipo | **Tipo de componente:** Servicio
+Responsabilidad | El servicio RF-005 - Consulta de Publicaciones es un orquestador que permite a los usuarios consultar sus propias publicaciones junto con las ofertas y trayectos asociados. Este componente no accede directamente a la base de datos, sino que realiza llamados a los servicios `offer`, `post`, `route` y `score` para obtener la información necesaria. Su principal responsabilidad es combinar los datos de estos servicios y presentarlos de manera ordenada al usuario.
+Consideraciones de diseño | * **Desacoplamiento:** Al no acceder a la base de datos, se mantiene la separación de responsabilidades entre servicios, pero puede haber mayor latencia debido a múltiples llamadas en cascada. <br> * **Rendimiento:** La consulta involucra múltiples servicios, lo que puede afectar la latencia y disponibilidad en caso de fallas o demoras en alguno de ellos. <br> * **Gestión de Errores:** Si un servicio falla o responde con datos inconsistentes, el servicio debe manejar estos escenarios sin afectar la experiencia del usuario. <br> * **Autorización y Seguridad:** Se debe garantizar que solo el propietario de la publicación pueda ver sus datos. <br> * Mayor tráfico de red debido a la cantidad de solicitudes necesarias para consolidar la información. <br> * Necesidad de manejar correctamente errores y tiempos de espera de los servicios dependientes.
+Integraciones | **Componentes con los que se comunica:** <br>El servicio RF-005 - Consulta de Publicaciones interactúa con los siguientes componentes para recuperar la información necesaria: <br> * **Offer** (gestión de ofertas) <br> * **Post** (gestión de publicaciones) <br> * **Route** (gestión de trayectos) <br> * **Score** (gestión de utilidades de la oferta) <br> **Protocolo y Tipo de Comunicación:** <br> * **Protocolo:** HTTP sobre RESTful APIs. <br> * **Verbos HTTP:** <br> `GET /post/{id}: Obtiene los detalles de la publicación.` <br> `GET /offer?post_id={id}: Recupera las ofertas asociadas.` <br> `GET /route/{id}: Obtiene el trayecto vinculado.` <br> `GET /score/{offer_id}: Obtiene la utilidad de cada oferta.` <br> * **Tipo de Comunicación:** Sincrónica, mediante solicitudes HTTP directas a cada servicio.
 
 ### Score (Utilidad)
 Componente | Nombre del componente
