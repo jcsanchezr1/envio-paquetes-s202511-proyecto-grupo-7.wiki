@@ -1,4 +1,4 @@
-### Diagrama de secuencia - RF005
+### Diagrama de secuencia - RF004
 
 [Link Imagen](https://github.com/MISW-4301-Desarrollo-Apps-en-la-Nube/s202511-proyecto-grupo7/blob/main/Imagenes/Entrega2/RF-004-Diagrama_de_Secuencia.png)
 
