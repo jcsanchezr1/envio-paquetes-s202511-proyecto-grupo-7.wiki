@@ -13,11 +13,11 @@ Integraciones | **Componentes con los que se Comunica:** <br> * **User**: Valida
 ### RF-004 - Crear ofertas
 Componente | Nombre del componente
 -- | --
-Código/Id del componente | Debe aparecer en el diagrama
-Tipo | Tipo de componente: base de datos, servicio, almacenamiento, etc
-Responsabilidad | 
-Consideraciones de diseño | Tradeoffs, impacto en el sistema actual, puntos de dolor, etc.
-Integraciones | Con cuáles componentes se comunica, protocolos, verbos, tipo de comunicación
+Código/Id del componente | RF004
+Tipo | **Tipo de componente:** Servicio
+Responsabilidad | El servicio RF004 será el orquestador encargado de recibir los datos para crear una oferta(offer), estos datos deben ser validados previos a la creación de cada oferta, por lo que tendrá un papel de validador. Este servicio necesita de todos los microservicios desarrollados para funcionar, User, Posts, Offer, Route y Score. El servicio de User será usado para la autenticación de cada request, el servicio de post es vital porque la oferta se relaciona directamente a la publicación, el servicio de Offer es el encargado de la creación de la oferta, el servicio de route tendrá los parámetros necesarios para la creación de la utilidad(score) este servicio será el responsable del cálculo de esta utilidad.
+Consideraciones de diseño | Un **tradeoff** principal en este servicio es el **fuerte acoplamiento** frente a la escalabilidad, esto es dado porque este micro conocerá todos los demás micros lo cual genera una dependencia fuerte y el punto de dolor será precisamente ese, si uno de los microservicios falla este fallará. Pero satisface la **escalabilidad** ya que sera un servicio independiente a nivel de infraestructura que puede escalar en caso de un aumento en las peticiones. Este micro también sera seguro porque el mismo se encarga de manejar la **seguridad **que sera vital para la integración con los demás micros. La **consistencia de los datos** también sera satisfecha ya que este micro tiene una lógica secuencial en donde cada paso debe satisfacerse para la ejecución correcta del proceso.
+Integraciones | **Componentes con los que se comunica:** <br> * **User** (gestión de usuarios y autenticación) <br> * **Offer** (gestión de ofertas) <br> * **Post** (gestión de publicaciones) <br> * **Route** (gestión de trayectos) <br> * **Score** (gestión de utilidades de la oferta) <br> **Protocolo y Tipo de Comunicación:** <br> * **Protocolo:** HTTP sobre RESTful APIs. <br> * **Verbos HTTP:** <br> `GET /users/me: Retorna los datos del usuario al que pertenece el token.` <br> `GET /posts/{id}: Obtiene los detalles de la publicación.` <br> `GET /routes/{id}: Obtiene el trayecto de la publicación.` <br> `POST /offers: Crea las ofertas de la publicación.` <br> `POST /score: Crea la utilidad de la oferta.` <br> * **Tipo de Comunicación:** Sincrónica, mediante solicitudes HTTP directas a cada servicio
 
 ### RF-005 - Consulta de publicaciones	
 Componente | Nombre del componente
@@ -31,11 +31,11 @@ Integraciones | **Componentes con los que se comunica:** <br>El servicio RF-005 
 ### Score (Utilidad)
 Componente | Nombre del componente
 -- | --
-Código/Id del componente | Debe aparecer en el diagrama
-Tipo | Tipo de componente: base de datos, servicio, almacenamiento, etc
-Responsabilidad | Responsabilidad del componente dentro del sistema/aplicación
-Consideraciones de diseño | Tradeoffs, impacto en el sistema actual, puntos de dolor, etc.
-Integraciones | Con cuáles componentes se comunica, protocolos, verbos, tipo de comunicación
+Código/Id del componente | Score
+Tipo | Tipo de componente: Servicio
+Responsabilidad | Este servicio será el encargado de guardar y consultar la utilidad en la base de datos, esto con el fin de luego ser consultada en cualquier otro servicio, como es el caso del servicio RF005. Este micro tiene la misma estructura que los demás micros, incluye pruebas unitarias y se despliega en su propio contenedor y también tiene su propia base de datos.
+Consideraciones de diseño | **Escalabilidad** como es independiente puede ser escalable facilmente. <br> **Bajo acoplamiento alta cohesión**: Es un micro independiente y solo sera encargado de gestionar las utilidades.
+Integraciones | **Componentes con los que se comunica:** <br> * Base de datos **score_db** <br> * **User** (gestión de usuarios y autenticación) <br> * **Verbos HTTP:** <br> `GET /users/me: Retorna los datos del usuario al que pertenece el token.`<br> * **Tipo de Comunicación:** Sincrónica, mediante solicitudes HTTP directas a cada servicio
 
 ### Api-Gateway (Ingress)
 Componente | Nombre del componente
