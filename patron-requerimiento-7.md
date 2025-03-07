@@ -1,4 +1,4 @@
-Requerimiento | RF-006 - Creación y verificación de usuarios
+Requerimiento | RF-007 - Creación y verificación de usuarios
 -- | --
 Patrón utilizado | Pubicador - Subscriptor
 Justificación | El patrón Publicador-Suscriptor se implementa en el sistema para gestionar el envío de notificaciones de manera eficiente y desacoplada. En el contexto del proceso de verificación de usuarios, este patrón permite que el User publique un mensaje en un tópico de Pub/Sub cuando se obtiene el estado final de la verificación. Una Cloud Function Notification está suscrita a este tópico y, al recibir el mensaje, envía un correo electrónico al usuario notificando el resultado del proceso. Este enfoque mejora la escalabilidad, evita bloqueos en el flujo de ejecución y garantiza una comunicación asincrónica y confiable.
