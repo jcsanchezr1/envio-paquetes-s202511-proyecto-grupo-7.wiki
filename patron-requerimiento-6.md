@@ -9,7 +9,7 @@ Componentes involucrados | * **Credit Card:** Publica el mensaje de creación de
 
 Requerimiento | RF-006 - Creación y verificación de tarjetas
 -- | --
-Patrón utilizado | Pubicador - Subscriptor
+Patrón utilizado | Publicador - Subscriptor
 Justificación | El patrón Publicador-Suscriptor se implementa en el sistema para gestionar el envío de notificaciones de manera eficiente y desacoplada. En el contexto del proceso de verificación de tarjetas de crédito, este patrón permite que el Credit Card Verifier publique un mensaje en un tópico de Pub/Sub cuando se obtiene el estado final de la verificación. Una Cloud Function Notification está suscrita a este tópico y, al recibir el mensaje, envía un correo electrónico al usuario notificando el resultado del proceso. Este enfoque mejora la escalabilidad, evita bloqueos en el flujo de ejecución y garantiza una comunicación asincrónica y confiable.
 AC favorecidos | * **Escalabilidad:** Permite manejar un alto volumen de eventos sin afectar el rendimiento del sistema. <br> * **Desacoplamiento:** Reduce la dependencia entre los componentes, facilitando la evolución y mantenimiento del sistema. <br> * **Disponibilidad:** Asegura la entrega de mensajes incluso en escenarios de alta carga o fallos temporales de los consumidores. <br> * **Flexibilidad:** Facilita la adición de nuevos suscriptores sin impactar el sistema actual.
 AC desfavorecidos | * **Latencia:** Puede introducir retrasos en la entrega de mensajes debido a la naturaleza asincrónica del patrón. <br> * **Monitoreo y Trazabilidad:** Requiere herramientas adicionales para garantizar la observabilidad del flujo de mensajes y la detección de errores.
