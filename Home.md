@@ -1,4 +1,4 @@
-## Grupo: [s202511-proyecto-grupo7](https://github.com/MISW-4301-Desarrollo-Apps-en-la-Nube/s202511-proyecto-grupo7)
+## Grupo: [s202511-proyecto-grupo7](https://github.com/jcsanchezr1/envio-paquetes-s202511-proyecto-grupo-7)
 
 ### Integrantes
 
